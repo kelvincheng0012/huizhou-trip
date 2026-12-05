@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>惠州湖城・聖誕3日2夜家庭慢遊之旅（西湖市中心・全程滴滴版｜方案A）</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root {
+      --bg: #f7f3eb;
+      --bg-soft: #eee6d8;
+      --surface: #ffffff;
+      --surface-warm: #fdfaf4;
+      --jade: #1b4d3e;
+      --jade-dark: #103329;
+      --jade-light: #e5f1ec;
+      --crimson: #a8323e;
+      --crimson-light: #fbecef;
+      --gold: #d49a45;
+      --gold-dark: #7d5210;
+      --gold-light: #fdf4e3;
+      --ink: #1c2824;
+      --ink-muted: #4b5d56;
+      --border: #ded4c2;
+      --shadow: 0 6px 20px rgba(16, 51, 41, 0.08);
+      --radius: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--jade);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* Sticky Top Nav */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(253, 250, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 2px 10px rgba(16, 51, 41, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      color: var(--crimson);
+      white-space: nowrap;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--jade);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover {
+      background: var(--jade);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section {
+      margin-top: 32px;
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+      border-left: 6px solid var(--crimson);
+      padding-left: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.35;
+      color: var(--jade-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--jade-dark) 0%, var(--jade) 58%, #286652 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(212, 154, 69, 0.65);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-crimson {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .badge-gold {
+      background: var(--gold);
+      color: #241907;
+    }
+
+    .badge-jade {
+      background: var(--jade-light);
+      color: var(--jade-dark);
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: 1.65rem;
+      line-height: 1.3;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.12s, opacity 0.12s, background 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #8f2833;
+      text-decoration: none;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #241907;
+    }
+
+    .btn-gold:hover {
+      background: #c08734;
+      text-decoration: none;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.28);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--jade);
+      border: 2px solid var(--jade);
+    }
+
+    .btn-outline:hover {
+      background: var(--jade-light);
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .hero {
+        padding: 36px 34px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .quick-card {
+      background: rgba(253, 250, 244, 0.96);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 16px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .quick-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--jade-dark);
+    }
+
+    .quick-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-warm {
+      background: var(--surface-warm);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--jade-dark);
+      font-size: 1.15rem;
+    }
+
+    /* Day Tabs & Itinerary */
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #ffffff;
+    }
+
+    .day-panel {
+      display: none;
+    }
+
+    .day-panel.active {
+      display: block;
+    }
+
+    .day-banner {
+      background: var(--jade-light);
+      border-left: 5px solid var(--jade);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .day-banner h3 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--jade-dark);
+    }
+
+    .day-banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .mode-switch {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mode-btn {
+      min-height: 54px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .mode-btn.active {
+      background: var(--crimson-light);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .timeline-time {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--jade-dark);
+    }
+
+    .timeline-text {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.96rem;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid;
+    }
+
+    .callout-warning {
+      background: var(--crimson-light);
+      border-color: #e4b5bc;
+      border-left: 6px solid var(--crimson);
+    }
+
+    .callout-tip {
+      background: var(--gold-light);
+      border-color: #ecd1a2;
+      border-left: 6px solid var(--gold);
+    }
+
+    .callout-jade {
+      background: var(--jade-light);
+      border-color: #b7d7c9;
+      border-left: 6px solid var(--jade);
+    }
+
+    .callout h3, .callout h4 {
+      margin: 0 0 6px;
+    }
+
+    .callout-warning h3, .callout-warning h4 {
+      color: var(--crimson);
+    }
+
+    .callout-jade h3, .callout-jade h4 {
+      color: var(--jade-dark);
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    /* Responsive Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--jade);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--surface-warm);
+    }
+
+    /* Map Section */
+    .map-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .chip-btn.active {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #ffffff;
+    }
+
+    .route-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+
+    .map-shell {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #eae4d7;
+      margin-bottom: 16px;
+    }
+
+    #amap {
+      width: 100%;
+      height: 400px;
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      #amap {
+        height: 470px;
+      }
+    }
+
+    .map-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--jade-dark);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .map-offline {
+      padding: 28px 18px;
+      text-align: center;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .places-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .place-card.selected {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 2px rgba(168, 50, 62, 0.22);
+    }
+
+    .place-title {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--jade-dark);
+    }
+
+    .place-meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .place-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spot-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 10px;
+      background: var(--bg-soft);
+    }
+
+    .photo-credit {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .photo-credit a {
+      color: var(--jade);
+      text-decoration: underline;
+    }
+
+    /* Weather */
+    .weather-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .weather-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .weather-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--jade);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .weather-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-weight: 800;
+      color: var(--jade-dark);
+    }
+
+    .weather-icon {
+      font-size: 1.45rem;
+    }
+
+    .weather-temp {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--crimson);
+      margin: 4px 0;
+    }
+
+    .weather-meta {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .footnote {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Tags & Lists */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .tag {
+      background: var(--bg-soft);
+      color: var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .clean-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .clean-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Budget Calculator */
+    .budget-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .budget-controls {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stepper-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--jade);
+      background: var(--surface);
+      color: var(--jade-dark);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .stepper-btn:hover {
+      background: var(--jade-light);
+    }
+
+    .stepper-wrap input {
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .budget-summary-box {
+      background: linear-gradient(135deg, var(--jade-dark) 0%, var(--jade) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .budget-totals-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .budget-totals-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .budget-stat {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .budget-stat-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .budget-stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffe3a8;
+      margin-top: 2px;
+    }
+
+    .budget-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+
+    .budget-breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Form Controls, Checklist & Notes */
+    .progress-bar-wrap {
+      background: var(--bg-soft);
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--jade);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      margin-bottom: 10px;
+      min-height: 50px;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      accent-color: var(--jade);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      color: var(--jade-dark);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+    }
+
+    .field-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--jade);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* Hotel Anchor */
+    .hotel-anchor {
+      border-top: 5px solid var(--crimson);
+      margin-bottom: 16px;
+    }
+
+    .hotel-card-highlight {
+      border: 2px solid var(--jade);
+    }
+
+    /* Footer & Back to Top */
+    footer {
+      margin-top: 40px;
+      padding: 28px 16px 40px;
+      background: var(--jade-dark);
+      color: #eef6f2;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 900;
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--jade-dark);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Print */
+    @media print {
+      .top-nav, .back-top, #map-section .map-shell, #map-section .map-controls {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        font-size: 14px;
+      }
+      .day-panel, .mode-panel {
+        display: block !important;
+      }
+      .card, .timeline-item {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <nav class="top-nav" aria-label="頁面導覽">
+    <div class="nav-inner">
+      <span class="nav-brand">🏮 惠州湖城聖誕遊</span>
+      <a class="nav-link" href="#itinerary">3日行程</a>
+      <a class="nav-link" href="#weather">天氣</a>
+      <a class="nav-link" href="#transport">高鐵與滴滴</a>
+      <a class="nav-link" href="#hotels">精選酒店</a>
+      <a class="nav-link" href="#map-section">高德地圖</a>
+      <a class="nav-link" href="#food">地道美食</a>
+      <a class="nav-link" href="#budget">預算計算</a>
+      <a class="nav-link" href="#toolkit">清單備忘</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="badge badge-crimson">12月24日 – 26日 聖誕家庭假期</span>
+        <span class="badge badge-gold">2晚連住西湖市中心</span>
+        <span class="badge badge-glass">無車輕鬆滴滴版</span>
+      </div>
+      <h1>惠州湖城・聖誕3日2夜<br>西湖慢遊・市區滴滴版（方案A）</h1>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#transport">查看高鐵與滴滴攻略</a>
+        <a class="btn btn-gold" href="#map-section">開啟高德互動地圖</a>
+        <a class="btn btn-glass" href="#budget">家庭預算計算器</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="quick-card">
+          <h3>🚄 高鐵認準「惠州北站」（最快 50 分鐘直達）</h3>
+          <p>優先搶香港西九龍直達車（如 G902），或經深圳北站內換乘；出站滴滴 20–25 分鐘抵西湖酒店。</p>
+        </div>
+        <div class="quick-card">
+          <h3>🚕 全程市區短途滴滴（5–15 分鐘 ¥10–25）</h3>
+          <p>3–4 人輕裝出遊 1 部快車即夠；僅高鐵站拖 3 件以上大喼時改叫 6 座車或 2 部快車。</p>
+        </div>
+        <div class="quick-card">
+          <h3>♨️ 免跑遠山亦可歎真溫泉（Day 2 自由切換）</h3>
+          <p>主打市中心西湖、紅花湖踩單車與老街文創；想浸溫泉只需滴滴 20 分鐘直達「中海湯泉」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARY -->
+    <section id="itinerary" class="section">
+      <div class="section-header">
+        <h2 class="section-title">聖誕3日2夜詳細行程規劃（全惠城中心免奔波）</h2>
+      </div>
+
+      <div class="day-tabs" role="tablist" aria-label="選擇行程日期">
+        <button class="tab-btn active" type="button" data-day="day1" role="tab" aria-selected="true">Day 1<br>12/24 平安夜</button>
+        <button class="tab-btn" type="button" data-day="day2" role="tab" aria-selected="false">Day 2<br>12/25 聖誕節</button>
+        <button class="tab-btn" type="button" data-day="day3" role="tab" aria-selected="false">Day 3<br>12/26 回程日</button>
+      </div>
+
+      <!-- Day 1 -->
+      <div id="panel-day1" class="day-panel active">
+        <div class="day-banner">
+          <h3>Day 1：12月24日（平安夜）・輕鬆抵城・西湖泛舟與水東街夜市</h3>
+          <p>路線：西九龍 → 惠州北站（直達或深圳北換乘）→ 康帝酒店存喼 → 惠州西湖・祝屋巷 → 水東街・合江樓夜景</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-time">10:00 – 11:30</span>
+            <h4 class="timeline-title">香港西九龍出發 → 惠州北站（直達約 50 分鐘／深圳北換乘約 1.5 小時）</h4>
+            <p class="timeline-text">優先搶西九龍直達惠州北站車次（如 G902，最快約 50 分鐘免搬行李）；如直達票滿，可乘 10:00 前後高鐵至深圳北（約 14–18 分鐘），站內同站換乘（預留 30–40 分鐘）往惠州北站，上午 11:30 前穩妥抵步。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">11:35 – 12:00</span>
+            <h4 class="timeline-title">出站叫滴滴直達惠州康帝國際酒店 → 前台免費寄存行李</h4>
+            <p class="timeline-text">於惠州北站網約車區叫滴滴直達酒店（約 20–25 分鐘，¥35–50），若帶 3 件以上大喼可叫 1 部滴滴 6 座車或拆開 2 部普通快車；先把全部行李免費寄存前台，即刻輕鬆出門！</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">12:15 – 14:15</span>
+            <h4 class="timeline-title">西湖旁地道東江客家午餐 → 返酒店一次辦理 2 晚入住</h4>
+            <p class="timeline-text">步行或短途滴滴 5 分鐘食正宗東江鹽焗雞、梅菜扣肉與客家釀豆腐；14:00 後返酒店辦理 2 晚連住手續，放好行李稍作安頓，之後兩日完全零拖喼。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">15:00 – 17:30</span>
+            <h4 class="timeline-title">步行直入 5A 惠州西湖（平湖泛舟・蘇堤・泗洲塔）→ 祝屋巷文創咖啡</h4>
+            <p class="timeline-text">由康帝酒店步行約 5 分鐘即達西湖平湖門，園區免費且平路極好行，可租腳踏船遊平湖睇日落；黃昏順路走入旁邊祝屋巷老巷，飲杯手沖咖啡及聖誕特飲。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">18:30 – 21:30</span>
+            <h4 class="timeline-title">滴滴 6 分鐘往水東街百年騎樓夜市 ＋ 合江樓江景燈火</h4>
+            <p class="timeline-text">夜晚叫 1 部滴滴快車過東江橋即到水東街（約 ¥10–14），穿梭百年騎樓掃街試「阿嬤叫」蘿蔔絲餅與熱辣辣橫瀝湯粉，再到旁邊合江樓吹江風睇夜景，溫馨度過平安夜。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div id="panel-day2" class="day-panel">
+        <div class="day-banner">
+          <h3>Day 2：12月25日（聖誕節）・全日零行李・綠道單車或市郊真溫泉自由切換</h3>
+          <p>行李鎖房內 · 全程短途 1 部滴滴輕鬆玩轉惠城區</p>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" type="button" data-mode="modeA">🚲 模式A：市區綠道單車＋文創咖啡（100% 市中心・推薦）</button>
+          <button class="mode-btn" type="button" data-mode="modeB">♨️ 模式B：近郊真溫泉半日歎（中海湯泉・免入遠山）</button>
+        </div>
+
+        <div id="modeA" class="mode-panel active">
+          <div class="callout callout-jade">
+            <h4>模式A路線（100% 市中心 · 單程滴滴全在 15 分鐘內）</h4>
+            <p>紅花湖環湖踩單車 → 市區客家午餐 → 惠州植物園／東坡祠 → 野島文化生活社區歎咖啡 → 華貿天地聖誕大餐</p>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-time">09:30 – 12:00</span>
+              <h4 class="timeline-title">紅花湖景區環湖踩單車（滴滴 12–15 分鐘 ¥15–22）</h4>
+              <p class="timeline-text">早餐後輕裝叫 1 部滴滴直達紅花湖東門，景區免費入場，可租親子單車、變速車或搭電瓶觀光車。綠道平坦樹蔭多、空氣清新，全程 18 公里可視體力隨時折返，大人同小朋友／青少年都踩得過癮。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">12:15 – 13:45</span>
+              <h4 class="timeline-title">市區人氣客家菜或粵式茶樓午餐小休</h4>
+              <p class="timeline-text">踩完單車叫滴滴 10 分鐘返西湖或下角一帶歎午餐，補充體力兼避開正午日曬。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">14:00 – 16:00</span>
+              <h4 class="timeline-title">惠州植物園（巨型玻璃溫室館）或 白鶴峰東坡祠（二選一）</h4>
+              <p class="timeline-text">滴滴均僅約 8–10 分鐘（¥12–16）：鍾意自然打卡揀「惠州植物園」（提前微信免費預約，溫室多肉與熱帶植物館極靚）；想睇歷史文化揀「白鶴峰東坡祠」了解蘇東坡寓惠故事。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">16:15 – 18:15</span>
+              <h4 class="timeline-title">野島文化生活社區（1951 年舊酒廠改造文創園）歎聖誕咖啡</h4>
+              <p class="timeline-text">紅磚廠房與文藝小店林立，係年輕人與親子至愛打卡點，坐低歎杯聖誕拉花咖啡、逛選物店與手作市集。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">18:45 – 21:30</span>
+              <h4 class="timeline-title">華貿天地（江北最大商場）聖誕大餐、甜品與節日燈飾</h4>
+              <p class="timeline-text">滴滴約 10 分鐘過江北華貿天地（¥14–18），餐廳選擇極豐富（順德菜、粵式火鍋、西餐、人氣甜品店齊全），行街睇巨型聖誕樹及燈飾，盡興後 10 分鐘返酒店休息。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="modeB" class="mode-panel">
+          <div class="callout callout-tip">
+            <h4>模式B路線（保留方案A溫泉精華 · 車程僅 20 分鐘免入南昆山）</h4>
+            <p>惠州中海湯泉酒店半日浸天然真溫泉 → 返市區午餐 → 白鶴峰東坡祠 ＋ 野島文化生活社區 → 華貿天地聖誕晚餐</p>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-time">09:30 – 13:30</span>
+              <h4 class="timeline-title">惠州中海湯泉酒店半日浸天然真溫泉（滴滴約 20 分鐘 ¥30–45）</h4>
+              <p class="timeline-text">不需搭 2 小時車入深山！直達惠城小金口的「中海湯泉」，擁有蘇東坡曾題詠的千年冷熱泉眼與中式園林湯池。上午人流較少、水質清靜，記得帶齊泳衣、泳帽與拖鞋。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">13:45 – 15:15</span>
+              <h4 class="timeline-title">返市區歎熱辣辣橫瀝湯粉／現烤惠州窯雞午餐</h4>
+              <p class="timeline-text">浸完溫泉乘滴滴 15–20 分鐘返市中心（網約車隨叫隨到），食一碗地道橫瀝豬腳牛腩湯粉或現烤手撕窯雞最滿足。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">15:30 – 18:00</span>
+              <h4 class="timeline-title">白鶴峰東坡祠 ＋ 野島文化生活社區慢逛喝手沖咖啡</h4>
+              <p class="timeline-text">午後漫步橋東白鶴峰東坡祠，再行過去相鄰的野島文化生活社區歎手沖咖啡、影紅磚廠房打卡相。</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">18:30 – 21:30</span>
+              <h4 class="timeline-title">華貿天地聖誕大餐與江北商場行街買手信</h4>
+              <p class="timeline-text">晚上轉戰江北華貿天地歎聖誕晚餐，順便於商場超市買定手信或零食，飯後搭 10 分鐘滴滴返酒店。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div id="panel-day3" class="day-panel">
+        <div class="day-banner">
+          <h3>Day 3：12月26日（回程日）・自然醒退房存喼・華貿／老街補遺輕鬆返港</h3>
+          <p>路線：自然醒早餐 → 12:00 退房免費存喼 → 最後美食／華貿行街 → 17:00 取喼往惠州北站 → 返香港西九龍</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-time">09:30 – 11:30</span>
+            <h4 class="timeline-title">自然醒早餐 → 西湖晨光散步或買惠州梅菜／手信</h4>
+            <p class="timeline-text">無需趕早車！睡到自然醒享用酒店早餐，再沿西湖邊輕鬆散步，或到附近老字號買正宗惠州梅菜、客家鹹雞及餅食手信。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">12:00</span>
+            <h4 class="timeline-title">辦理退房並免費寄存行李於酒店前台（或華貿 5 號門「途簡單」）</h4>
+            <p class="timeline-text">12:00 退房把所有行李箱免費寄存酒店前台；若下午計劃全程留於江北華貿天地行街食飯，亦可直接帶喼搭滴滴到華貿天地 5 號門「途簡單」寄存點（¥10/件），傍晚直接由華貿出發去惠州北站更慳時間！</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">12:30 – 16:45</span>
+            <h4 class="timeline-title">最後一頓地道客家菜／窯雞午餐 → 補遊未去景點或華貿天地歎茶</h4>
+            <p class="timeline-text">歎埋最後一餐東江美食後，可補遊前兩日未去的景點（植物園、紅花湖或東坡祠），或者留於華貿天地歎精品茶飲與甜品吹冷氣。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">17:00 – 17:45</span>
+            <h4 class="timeline-title">取喼叫滴滴往惠州北站（約 20–25 分鐘，¥35–50）</h4>
+            <p class="timeline-text">17:00 準時取回行李，於酒店門口或華貿叫滴滴直達惠州北站（由康帝出發約 25 分鐘；由華貿出發僅約 20 分鐘），預留約 45 分鐘入站安檢及候車。</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-time">18:30 – 20:30</span>
+            <h4 class="timeline-title">惠州北站乘晚間高鐵直達西九龍（約 50–60 分鐘）或經深圳北換乘返港</h4>
+            <p class="timeline-text">優先選乘惠州北站直達香港西九龍晚班高鐵，一程過直達過關；如時間不合，亦可乘高鐵返深圳北站內快捷換乘回港，約 20:30 前舒服返抵香港。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEATHER -->
+    <section id="weather" class="section">
+      <div class="section-header">
+        <h2 class="section-title">聖誕天氣與市區穿搭參考</h2>
+      </div>
+
+      <div class="card card-warm" style="margin-bottom: 16px;">
+        <h3>📊 12月下旬惠州市中心（惠城區）歷年氣候參考</h3>
+        <ul class="clean-list">
+          <li><strong>日間氣溫：</strong>18–22°C（晴朗乾燥，體感舒適）</li>
+          <li><strong>早晚氣溫：</strong>10–14°C（市區高樓遮擋較海邊擋風，但入夜湖邊及江邊依然偏涼）</li>
+          <li><strong>降雨機會：</strong>低（乾季少雨，非常適合環湖踩單車與步行逛街）</li>
+          <li><strong>日落時間：</strong>約 17:48（下午 17:00–17:45 最適合西湖或合江樓影日落）</li>
+        </ul>
+        <p style="margin: 12px 0 0;"><strong>👕 穿搭建議：</strong>洋蔥式穿搭（內搭長袖透氣衫＋針織／衛衣＋輕便防風外套）；Day 2 踩紅花湖單車建議著波鞋並備薄風衣；如切去 Day 2 模式B浸湯泉記得帶泳衣。</p>
+      </div>
+
+      <div class="card">
+        <h3>🌤️ 惠州市區 12月24日 – 26日實時天氣預報</h3>
+        <div id="weather-live">
+          <p class="place-meta">正在查詢最新預報…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPORT & LUGGAGE -->
+    <section id="transport" class="section">
+      <div class="section-header">
+        <h2 class="section-title">高鐵直達／深圳北中轉 ＋ 市區全程滴滴實戰攻略</h2>
+      </div>
+
+      <div class="callout callout-warning">
+        <h3>⚠️ 高鐵訂票必看避坑：方案A請務必認準「惠州北站」！</h3>
+        <p><strong>惠州北站</strong>位於惠城區，去西湖與江北酒店僅需 <strong>20–25 分鐘滴滴</strong>（約 ¥35–50）！切勿買錯「惠東南站」（去雙月灣用）或「惠陽站」，否則轉車入市區要多花 45–60 分鐘車程。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 16px;">
+        <div class="card">
+          <h3>🚄 高鐵方案 1（首選）：西九龍直達惠州北站</h3>
+          <ul class="clean-list">
+            <li><strong>車程時間：</strong>京港高鐵贛深段直達最快僅約 <strong>49–60 分鐘</strong>（如 G902 等班次）。</li>
+            <li><strong>參考票價：</strong>二等座約 HK$116–128（約 ¥100 起）。</li>
+            <li><strong>最大優點：</strong>全程無須落車轉線、唔使拖住大喼上落扶手電梯，一家大細最輕鬆！</li>
+          </ul>
+        </div>
+        <div class="card card-warm">
+          <h3>🔄 高鐵方案 2（彈性備選）：深圳北站內換乘</h3>
+          <ul class="clean-list">
+            <li><strong>第一程：</strong>西九龍 → 深圳北（約 14–18 分鐘，二等座約 HK$68–75，每日過百班）。</li>
+            <li><strong>站內換乘：</strong>免出站免重檢，預留 <strong>30–40 分鐘</strong>跟「便捷換乘」指示上候車室。</li>
+            <li><strong>第二程：</strong>深圳北 → 惠州北（約 20–30 分鐘，二等座約 ¥30–40，班次極密）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-jade">
+        <h4>🚆 關於廣惠城際「西湖東站」小補充</h4>
+        <p>惠州北站其實可站內轉乘廣惠城際到「西湖東站」（約 14–17 分鐘），但考慮到全家攜帶行李箱、而且滴滴直達康帝／萬麗／鉑爾曼僅 20 分鐘（每人攤分只係十零蚊），出站直接搭滴滴點對點送到酒店門口比拖喼轉城軌輕鬆得多。</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 16px;">
+        <div class="card">
+          <h3>🚕 3–4人小家庭市區滴滴＋拖喼策略</h3>
+          <ul class="clean-list">
+            <li><strong>市區遊玩（零行李）：</strong>3–4 人全程叫 <strong>1 部普通滴滴快車</strong> 即夠！市區單程幾乎全在 5–15 分鐘內（¥10–25），司機密度極高、秒速接單，完全無山區或海灣「叫唔到車」煩惱。</li>
+            <li><strong>高鐵站往返（帶大喼）：</strong>普通快車尾箱約可放「2 個 24 吋喼」或「1 個 28 吋＋1 個登機喼」。若全家帶 3 件以上大喼，可直接於市區／高鐵站叫 <strong>「滴滴六座商務車」</strong>（市區車源充足），或分開叫 <strong>2 部普通快車</strong>。</li>
+            <li><strong>提前開通支付：</strong>出發前於微信／支付寶開通「滴滴出行」小程序並綁定 AlipayHK / WeChat Pay HK。</li>
+          </ul>
+        </div>
+        <div class="card card-warm">
+          <h3>🧳 全行程「零拖喼」寄存安排</h3>
+          <ul class="clean-list">
+            <li><strong>Day 1 抵步未夠鐘入住：</strong>滴滴直達酒店，行李免費寄存前台後即刻去西湖食飯。</li>
+            <li><strong>Day 2 全日：</strong>2 晚連住不換酒店，全部行李鎖喺房內，全日輕裝遊玩。</li>
+            <li><strong>Day 3 回程日（2 個選擇）：</strong>① 12:00 退房免費寄存酒店前台，17:00 返酒店取喼去惠州北站；② 若下午留喺江北華貿行街，可直接用微信小程序「途簡單」於 <strong>華貿天地 5 號門寄存點</strong>存喼（09:00–23:59，¥10/件/天），免返轉頭！</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin: 18px 0 10px; color: var(--jade-dark);">市區各段滴滴車程與參考車費表（以康帝酒店為基準，1 部快車估價）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>行程路段</th>
+              <th>交通方式與時間</th>
+              <th>預估車費（RMB）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>惠州北站 ↔ 康帝／萬麗／鉑爾曼酒店</td>
+              <td>滴滴約 20–25 分鐘</td>
+              <td>¥35 – 50（6 座車約 ¥60–80）</td>
+            </tr>
+            <tr>
+              <td>康帝酒店 ↔ 惠州西湖／祝屋巷</td>
+              <td>步行約 5–10 分鐘</td>
+              <td>¥0（免費散步即達）</td>
+            </tr>
+            <tr>
+              <td>康帝酒店 ↔ 水東街／合江樓／東坡祠／野島</td>
+              <td>滴滴約 6–10 分鐘</td>
+              <td>¥10 – 16</td>
+            </tr>
+            <tr>
+              <td>康帝酒店 ↔ 惠州植物園／紅花湖東門</td>
+              <td>滴滴約 8–15 分鐘</td>
+              <td>¥12 – 22</td>
+            </tr>
+            <tr>
+              <td>康帝酒店 ↔ 江北華貿天地</td>
+              <td>滴滴約 10–12 分鐘</td>
+              <td>¥14 – 20</td>
+            </tr>
+            <tr>
+              <td>（Day 2 模式B）市中心 ↔ 惠州中海湯泉酒店</td>
+              <td>滴滴約 20 分鐘</td>
+              <td>¥30 – 45</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HOTELS -->
+    <section id="hotels" class="section">
+      <div class="section-header">
+        <h2 class="section-title">2晚連住精選酒店（西湖主選 ＋ 江北商圈對比）</h2>
+      </div>
+
+      <div class="card card-warm hotel-anchor">
+        <div class="hero-badges" style="margin-bottom: 10px;">
+          <span class="badge badge-crimson">⭐ 本方案首選錨點</span>
+          <span class="badge badge-jade">下樓即到西湖</span>
+        </div>
+        <h3>🏨 惠州康帝國際酒店（Kande International Hotel）</h3>
+        <ul class="clean-list">
+          <li><strong>位置優勢：</strong>坐落環城西一路 18 號，正對惠州西湖與東江，步行 3–5 分鐘直達西湖平湖門及祝屋巷；搭滴滴去水東街、紅花湖、植物園全在 6–15 分鐘內。</li>
+          <li><strong>高鐵接駁：</strong>距離惠州北站約 20–25 分鐘滴滴車程（¥35–50），出入極方便。</li>
+          <li><strong>家庭房建議：</strong>3–4 人家庭帶子女建議預訂「豪華湖景雙床房」兩間（可要求相連房或同層），推窗即見西湖湖景與聖誕夜景。</li>
+        </ul>
+        <div class="place-actions" style="margin-top: 14px;">
+          <button class="btn btn-outline btn-sm hotel-locate-btn" type="button" data-place="kande">📍 在高德地圖查看位置</button>
+          <a class="btn btn-gold btn-sm" href="https://uri.amap.com/marker?position=114.404704,23.098386&name=%E6%83%A0%E5%B7%9E%E5%BA%B7%E5%B8%9D%E5%9C%8B%E9%9A%9B%E9%85%92%E5%BA%97&coordinate=gaode&callnative=1" target="_blank" rel="noopener">🧭 高德導航</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card hotel-card-highlight">
+          <span class="badge badge-jade" style="margin-bottom: 8px;">經典湖景・步行游西湖</span>
+          <h3>1. 惠州康帝國際酒店</h3>
+          <p class="place-meta"><strong>地點：</strong>惠城區西湖畔（環城西一路）</p>
+          <p class="place-meta" style="margin-top: 6px;"><strong>亮點：</strong>樓下即西湖與祝屋巷，老牌五星服務穩陣，去各老街景點最近。</p>
+          <div class="tag-row">
+            <span class="tag">距惠州北站 20–25 分鐘</span>
+            <span class="tag">參考房價 ¥700–1,050/晚</span>
+          </div>
+          <div class="place-actions">
+            <button class="btn btn-outline btn-sm hotel-locate-btn" type="button" data-place="kande">📍 地圖定位</button>
+            <a class="btn btn-gold btn-sm" href="https://uri.amap.com/marker?position=114.404704,23.098386&name=%E6%83%A0%E5%B7%9E%E5%BA%B7%E5%B8%9D%E5%9C%8B%E9%9A%9B%E9%85%92%E5%BA%97&coordinate=gaode&callnative=1" target="_blank" rel="noopener">🧭 導航</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-gold" style="margin-bottom: 8px;">一線江景・國際品牌</span>
+          <h3>2. 惠州富力萬麗酒店</h3>
+          <p class="place-meta"><strong>地點：</strong>江北 CBD 東江二路（東江畔）</p>
+          <p class="place-meta" style="margin-top: 6px;"><strong>亮點：</strong>高層俯瞰東江與合江樓夜景，設施較新、有室內恆溫泳池，去華貿僅 5 分鐘。</p>
+          <div class="tag-row">
+            <span class="tag">距惠州北站 20 分鐘</span>
+            <span class="tag">參考房價 ¥750–1,100/晚</span>
+          </div>
+          <div class="place-actions">
+            <button class="btn btn-outline btn-sm hotel-locate-btn" type="button" data-place="renaissance">📍 地圖定位</button>
+            <a class="btn btn-gold btn-sm" href="https://uri.amap.com/marker?position=114.410021,23.101600&name=%E6%83%A0%E5%B7%9E%E5%AF%8C%E5%8A%9B%E8%90%AC%E9%BA%97%E9%85%92%E5%BA%97&coordinate=gaode&callnative=1" target="_blank" rel="noopener">🧭 導航</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-gold" style="margin-bottom: 8px;">雲端高層・商場上蓋</span>
+          <h3>3. 惠州佳兆業鉑爾曼酒店</h3>
+          <p class="place-meta"><strong>地點：</strong>江北 CBD 惠州大道佳兆業中心</p>
+          <p class="place-meta" style="margin-top: 6px;"><strong>亮點：</strong>大堂設於 46 樓高空景觀震撼，樓下即大型商場、鄰近華貿天地，極方便食飯行街。</p>
+          <div class="tag-row">
+            <span class="tag">距惠州北站 20 分鐘</span>
+            <span class="tag">參考房價 ¥650–950/晚</span>
+          </div>
+          <div class="place-actions">
+            <button class="btn btn-outline btn-sm hotel-locate-btn" type="button" data-place="pullman">📍 地圖定位</button>
+            <a class="btn btn-gold btn-sm" href="https://uri.amap.com/marker?position=114.419256,23.115376&name=%E6%83%A0%E5%B7%9E%E4%BD%B3%E5%85%86%E6%A5%AD%E9%89%91%E7%88%BE%E6%9B%BC%E9%85%92%E5%BA%97&coordinate=gaode&callnative=1" target="_blank" rel="noopener">🧭 導航</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map-section" class="section">
+      <div class="section-header">
+        <h2 class="section-title">高德精準路線與全景點・酒店互動地圖</h2>
+      </div>
+
+      <div class="map-controls">
+        <div>
+          <strong style="display:block; margin-bottom:6px; font-size:0.92rem;">點位分類篩選：</strong>
+          <div class="chip-row" id="filter-chips">
+            <button class="chip-btn active" type="button" data-filter="all">全部點位 (15)</button>
+            <button class="chip-btn" type="button" data-filter="hsr">高鐵樞紐</button>
+            <button class="chip-btn" type="button" data-filter="hotel">精選酒店</button>
+            <button class="chip-btn" type="button" data-filter="city">湖城人文・商圈</button>
+            <button class="chip-btn" type="button" data-filter="nature">綠道自然</button>
+            <button class="chip-btn" type="button" data-filter="hotspring">近郊真溫泉</button>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:6px; font-size:0.92rem;">滴滴與高鐵路線圖層開關：</strong>
+          <div class="chip-row" id="route-chips">
+            <button class="chip-btn route-btn active" type="button" data-route="hsr">高鐵往返線（深圳北→惠州北→酒店）</button>
+            <button class="chip-btn route-btn active" type="button" data-route="day1">Day 1 湖城古街動線</button>
+            <button class="chip-btn route-btn active" type="button" data-route="day2City">Day 2A 綠道文創線</button>
+            <button class="chip-btn route-btn" type="button" data-route="day2Spa">Day 2B 湯泉溫泉線</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-shell" id="map-shell">
+        <div id="amap"></div>
+        <div class="map-badge" id="map-badge">高德標準路網 · GCJ-02 坐標系</div>
+        <div class="map-offline" id="map-offline" hidden>地圖需要網絡連線；下方清單與高德導航仍可使用</div>
+      </div>
+
+      <h3 style="margin: 14px 0 10px; color: var(--jade-dark);">地點清單（點擊定位 · 共 15 個點位）</h3>
+      <div class="places-grid" id="places-list"></div>
+      <p class="footnote">座標採用高德地圖 GCJ-02 坐標系；一鍵「高德導航」可直接於手機開啟高德地圖路線。</p>
+    </section>
+
+    <!-- FOOD & CAFE -->
+    <section id="food" class="section">
+      <div class="section-header">
+        <h2 class="section-title">惠州市區必吃美食、地道小食與文創咖啡指南</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>🍗 東江客家必吃正餐</h3>
+          <ul class="clean-list">
+            <li><strong>東江鹽焗雞：</strong>皮爽肉滑、鹹香入骨，惠州客家第一名菜。</li>
+            <li><strong>梅菜扣肉：</strong>選用惠州正宗梅菜，五花腩入口即化、送飯一流。</li>
+            <li><strong>客家釀豆腐：</strong>嫩滑豆腐釀入鮮豬肉餡煎至金黃，老少咸宜。</li>
+            <li><strong>現烤惠州窯雞：</strong>泥窯現烤出爐、撕開爆汁（現烤需約 25 分鐘，建議提前落單）。</li>
+          </ul>
+        </div>
+
+        <div class="card card-warm">
+          <h3>🥟 水東街＆地道小食</h3>
+          <ul class="clean-list">
+            <li><strong>阿嬤叫（蘿蔔絲蝦餅）：</strong>水東街／橋東傳統名物，外脆內嫩、充滿蘿蔔蝦米香。</li>
+            <li><strong>橫瀝湯粉：</strong>惠州人由朝食到晚的靈魂湯粉，配足料豬腳、滷蛋與牛腩。</li>
+            <li><strong>客家艾粄／缽仔粄：</strong>清香艾草外皮包花生芝麻或鹹香菜脯，行街必試小點。</li>
+            <li><strong>西湖老字號糖水：</strong>芝麻糊、薑撞奶與腐竹白果，冬夜行完老街飲一碗最暖胃。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>☕ 文創咖啡與聖誕大餐</h3>
+          <ul class="clean-list">
+            <li><strong>祝屋巷手沖咖啡：</strong>西湖邊百年老巷改建，聚集多間格調手沖咖啡館與小院甜品店。</li>
+            <li><strong>野島舊酒廠 Café：</strong>1951 年東江酒廠紅磚工業風園地，聖誕打卡氛圍滿分。</li>
+            <li><strong>華貿天地聖誕大餐：</strong>江北核心大型商場，集齊精緻粵菜、順德魚生、牛肉火鍋、西餐牛扒與人氣麵包甜品。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUDGET CALCULATOR -->
+    <section id="budget" class="section">
+      <div class="section-header">
+        <h2 class="section-title">家庭 3日2夜預算計算器（HKD / RMB 實時換算）</h2>
+      </div>
+
+      <div class="budget-summary-box">
+        <div style="font-weight: 700; font-size: 0.95rem;">聖誕惠州市區 3日2夜預估總開支（以 1 RMB ≈ 1.08 HKD 換算）</div>
+        <div class="budget-totals-grid">
+          <div class="budget-stat">
+            <div class="budget-stat-label">預估總預算（人民幣）</div>
+            <div class="budget-stat-value" id="budget-total-rmb">¥0</div>
+          </div>
+          <div class="budget-stat">
+            <div class="budget-stat-label">折合港幣總額（HKD）</div>
+            <div class="budget-stat-value" id="budget-total-hkd">HK$0</div>
+          </div>
+          <div class="budget-stat">
+            <div class="budget-stat-label">平均每人約（HKD）</div>
+            <div class="budget-stat-value" id="budget-per-person">HK$0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>⚙️ 調整家庭人數與行程選項</h3>
+          <div class="budget-controls">
+            <div class="field-group">
+              <label for="budget-adults">成人人數</label>
+              <div class="stepper-wrap">
+                <button class="stepper-btn" type="button" data-step="budget-adults" data-delta="-1" aria-label="減少成人人數">−</button>
+                <input type="number" id="budget-adults" min="1" max="8" value="2">
+                <button class="stepper-btn" type="button" data-step="budget-adults" data-delta="1" aria-label="增加成人人數">+</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="budget-kids">兒童／青少年人數（高鐵半價／餐飲約 6 折估算）</label>
+              <div class="stepper-wrap">
+                <button class="stepper-btn" type="button" data-step="budget-kids" data-delta="-1" aria-label="減少兒童人數">−</button>
+                <input type="number" id="budget-kids" min="0" max="6" value="2">
+                <button class="stepper-btn" type="button" data-step="budget-kids" data-delta="1" aria-label="增加兒童人數">+</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="budget-rooms">預訂酒店房數（2 晚連住）</label>
+              <div class="stepper-wrap">
+                <button class="stepper-btn" type="button" data-step="budget-rooms" data-delta="-1" aria-label="減少房數">−</button>
+                <input type="number" id="budget-rooms" min="1" max="4" value="2">
+                <button class="stepper-btn" type="button" data-step="budget-rooms" data-delta="1" aria-label="增加房數">+</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="budget-room-rate">每房每晚房價標準</label>
+              <select id="budget-room-rate">
+                <option value="650">¥650 / 晚（舒適市區四星）</option>
+                <option value="850" selected>¥850 / 晚（康帝・萬麗・鉑爾曼標準）</option>
+                <option value="1200">¥1,200 / 晚（豪華湖景或家庭套房）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="budget-day2-mode">Day 2 活動模式</label>
+              <select id="budget-day2-mode">
+                <option value="city" selected>模式A：紅花湖單車＋植物園＋咖啡（約 ¥40/人）</option>
+                <option value="spa">模式B：中海湯泉半日真溫泉（約 ¥168/成人・¥98/小童）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="budget-didi-cars">滴滴用車配置</label>
+              <select id="budget-didi-cars">
+                <option value="1" selected>全程 1 部普通快車（高鐵站單程 ¥45×2＋市區 8 程 ¥18 ≈ ¥234）</option>
+                <option value="2">高鐵站往返叫 2 部車／市區 1 部快車（≈ ¥324）</option>
+                <option value="2all">全程皆叫 2 部快車（≈ ¥468）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="budget-luggage">Day 3「途簡單」華貿寄存喼件數（¥10/件）</label>
+              <div class="stepper-wrap">
+                <button class="stepper-btn" type="button" data-step="budget-luggage" data-delta="-1" aria-label="減少寄存件數">−</button>
+                <input type="number" id="budget-luggage" min="0" max="10" value="0">
+                <button class="stepper-btn" type="button" data-step="budget-luggage" data-delta="1" aria-label="增加寄存件數">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" id="reset-budget-btn" style="margin-top: 6px;">重設預設值</button>
+          <div class="save-status" id="budget-save-status">設定已自動儲存於本機瀏覽器</div>
+        </div>
+
+        <div class="card card-warm">
+          <h3>🧾 分項開支明細（人民幣估算）</h3>
+          <div id="budget-breakdown"></div>
+          <p class="footnote">註：高鐵來回按香港西九龍 ↔ 惠州北站約 ¥220/成人、¥110/兒童（如全家人持成人票請將兒童改為 0 並計入成人）；3 日餐飲（含平安夜／聖誕正餐、小食及咖啡）按約 ¥420/成人、¥252/兒童估算。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST & NOTES -->
+    <section id="toolkit" class="section">
+      <div class="section-header">
+        <h2 class="section-title">聖誕行前清單・家庭行程備忘錄</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>✅ 聖誕行前與市區滴滴清單（<span id="checklist-count">已完成 0/8</span>）</h3>
+          <div class="progress-bar-wrap" aria-hidden="true">
+            <div class="progress-bar-fill" id="checklist-progress"></div>
+          </div>
+          <div id="checklist-items"></div>
+          <button class="btn btn-outline btn-sm" type="button" id="reset-checklist-btn" style="margin-top: 8px;">重設清單勾選</button>
+        </div>
+
+        <div class="card">
+          <h3>📝 家庭行程備忘錄</h3>
+          <div class="field-group">
+            <label for="note-hsr">去程／回程高鐵車次（惠州北站）</label>
+            <input type="text" id="note-hsr" placeholder="例如：12月24日 10:00 西九龍直達惠州北站（或經深圳北站內換乘）">
+          </div>
+          <div class="field-group">
+            <label for="note-hotel">酒店確認編號與房型</label>
+            <input type="text" id="note-hotel" placeholder="例如：惠州康帝國際酒店 豪華湖景雙床房×2間（連住2晚）">
+          </div>
+          <div class="field-group">
+            <label for="note-free">想試餐廳／咖啡店與自由備忘</label>
+            <textarea id="note-free" placeholder="輸入想食的客家菜館、祝屋巷／野島咖啡店、兒童門票預約提醒..."></textarea>
+          </div>
+          <div class="save-status" id="notes-save-status">已自動儲存於本機瀏覽器</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>惠州湖城・聖誕3日2夜家庭慢遊之旅（方案A：西湖市中心・全程滴滴版）</strong></p>
+    <p>祝您與家人聖誕快樂，旅途自在寫意！🏮🎄🚲</p>
+  </footer>
+
+  <button class="back-top" type="button" id="back-top-btn" aria-label="回到頂部">↑ 頂部</button>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEYS = {
+        checklist: 'hz2026a_checklist',
+        notes: 'hz2026a_notes',
+        weather: 'hz2026a_weather',
+        budget: 'hz2026a_budget'
+      };
+
+      var PLACES = [
+        {
+          id: 'kande',
+          name: '惠州康帝國際酒店（首選西湖錨點）',
+          cat: 'hotel',
+          catLabel: '精選酒店 · 西湖旁',
+          lat: 23.098386,
+          lng: 114.404704,
+          note: '步行 3–5 分鐘入西湖・祝屋巷；距惠州北站滴滴約 20–25 分鐘（¥35–50）',
+          isAnchor: true
+        },
+        {
+          id: 'renaissance',
+          name: '惠州富力萬麗酒店（江北東江畔）',
+          cat: 'hotel',
+          catLabel: '精選酒店 · 江北江景',
+          lat: 23.101600,
+          lng: 114.410021,
+          note: '高層飽覽東江與合江樓夜景；近華貿天地（滴滴 5 分鐘），距惠州北站約 20 分鐘'
+        },
+        {
+          id: 'pullman',
+          name: '惠州佳兆業鉑爾曼酒店（江北商場高層）',
+          cat: 'hotel',
+          catLabel: '精選酒店 · 商場上蓋',
+          lat: 23.115376,
+          lng: 114.419256,
+          note: '46 樓高空雲端大堂、樓下即佳兆業商場；距惠州北站滴滴約 20 分鐘'
+        },
+        {
+          id: 'hz-north',
+          name: '惠州北站（往返市區首選高鐵站！）',
+          cat: 'hsr',
+          catLabel: '高鐵樞紐',
+          lat: 23.180065,
+          lng: 114.380440,
+          note: '香港西九龍直達最快約 50 分鐘；出站滴滴往西湖酒店約 20–25 分鐘（¥35–50）',
+          photo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Huizhou_North_Station_of_Ganzhou-Shenzhen_High_Speed_Rail.jpg/960px-Huizhou_North_Station_of_Ganzhou-Shenzhen_High_Speed_Rail.jpg',
+          credit: 'https://commons.wikimedia.org/wiki/File:Huizhou_North_Station_of_Ganzhou-Shenzhen_High_Speed_Rail.jpg'
+        },
+        {
+          id: 'sz-north',
+          name: '深圳北站（同站換乘樞紐）',
+          cat: 'hsr',
+          catLabel: '高鐵樞紐',
+          lat: 22.609878,
+          lng: 114.029506,
+          note: '西九龍出發 14–18 分鐘；若無直達票可在此站內換乘（預留 30–40 分鐘）往惠州北站',
+          photo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Shenzhen_North_railway_station_by_drone.jpg/960px-Shenzhen_North_railway_station_by_drone.jpg',
+          credit: 'https://commons.wikimedia.org/wiki/File:Shenzhen_North_railway_station_by_drone.jpg'
+        },
+        {
+          id: 'west-lake',
+          name: '惠州西湖風景名勝區（5A 免費）',
+          cat: 'city',
+          catLabel: '湖城人文・商圈',
+          lat: 23.090256,
+          lng: 114.394446,
+          note: '距康帝酒店步行約 5 分鐘；平路居多可遊船睇日落，免費入場',
+          photo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/West_Lake_in_Huizhou.jpg/960px-West_Lake_in_Huizhou.jpg',
+          credit: 'https://commons.wikimedia.org/wiki/File:West_Lake_in_Huizhou.jpg'
+        },
+        {
+          id: 'zhuwu-lane',
+          name: '祝屋巷文創街區',
+          cat: 'city',
+          catLabel: '湖城人文・商圈',
+          lat: 23.099962,
+          lng: 114.397561,
+          note: '緊鄰西湖北門與康帝酒店（步行約 6–8 分鐘），聚集精品手沖咖啡與文創小店'
+        },
+        {
+          id: 'shuidong-st',
+          name: '水東街歷史文化街區',
+          cat: 'city',
+          catLabel: '湖城人文・商圈',
+          lat: 23.091585,
+          lng: 114.409646,
+          note: '距康帝酒店滴滴約 6 分鐘（¥10–14）；百年騎樓夜市，必食阿嬤叫、橫瀝湯粉',
+          photo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/%E6%B0%B4%E4%B8%9C%E8%A1%97_-_Shuidong_Old_Street_-_2015.12_-_panoramio.jpg/960px-%E6%B0%B4%E4%B8%9C%E8%A1%97_-_Shuidong_Old_Street_-_2015.12_-_panoramio.jpg',
+          credit: 'https://commons.wikimedia.org/wiki/File:%E6%B0%B4%E4%B8%9C%E8%A1%97_-_Shuidong_Old_Street_-_2015.12_-_panoramio.jpg'
+        },
+        {
+          id: 'hejiang-tower',
+          name: '合江樓',
+          cat: 'city',
+          catLabel: '湖城人文・商圈',
+          lat: 23.091911,
+          lng: 114.409544,
+          note: '蘇東坡寓惠故居，緊鄰水東街步行即達；登樓賞兩江交匯燈火夜景',
+          photo: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Hejiang_Tower.jpg',
+          credit: 'https://commons.wikimedia.org/wiki/File:Hejiang_Tower.jpg'
+        },
+        {
+          id: 'dongpo-ci',
+          name: '白鶴峰東坡祠',
+          cat: 'city',
+          catLabel: '湖城人文・商圈',
+          lat: 23.089608,
+          lng: 114.419182,
+          note: '距康帝酒店滴滴約 8 分鐘（¥12–15）；宋式古建園林及東坡紀念館'
+        },
+        {
+          id: 'wild-island',
+          name: '野島文化生活社區（舊酒廠文創園）',
+          cat: 'city',
+          catLabel: '湖城人文・商圈',
+          lat: 23.089059,
+          lng: 114.420847,
+          note: '緊鄰東坡祠，1951 年舊酒廠改造文創園；紅磚廠房歎咖啡打卡'
+        },
+        {
+          id: 'huamao',
+          name: '華貿天地（江北商圈・兼備途簡單5號門存喼）',
+          cat: 'city',
+          catLabel: '湖城人文・商圈',
+          lat: 23.104765,
+          lng: 114.414501,
+          note: '距康帝酒店滴滴約 10–12 分鐘（¥14–20）；江北最大商場兼備 5 號門途簡單存喼（¥10/件）'
+        },
+        {
+          id: 'honghua-lake',
+          name: '紅花湖景區（環湖單車綠道）',
+          cat: 'nature',
+          catLabel: '綠道自然',
+          lat: 23.071057,
+          lng: 114.372382,
+          note: '距康帝酒店滴滴約 12–15 分鐘（¥15–22）；免費入園，租親子／變速單車環湖踩綠道'
+        },
+        {
+          id: 'botanical-garden',
+          name: '惠州植物園（玻璃溫室館）',
+          cat: 'nature',
+          catLabel: '綠道自然',
+          lat: 23.096954,
+          lng: 114.386787,
+          note: '距康帝酒店滴滴約 8–10 分鐘（¥12–16）；巨型玻璃熱帶植物溫室極適合影相打卡'
+        },
+        {
+          id: 'tangquan',
+          name: '惠州中海湯泉酒店（Day 2B 可選半日真溫泉）',
+          cat: 'hotspring',
+          catLabel: '近郊真溫泉',
+          lat: 23.202321,
+          lng: 114.370197,
+          note: '距市中心滴滴僅約 20 分鐘（¥30–45）；千年冷熱真溫泉，毋須入遠山亦歎到溫泉'
+        }
+      ];
+
+      var ROUTES = {
+        hsr: {
+          color: '#a8323e',
+          dashArray: '8, 6',
+          coords: [
+            [22.609878, 114.029506],
+            [23.180065, 114.380440],
+            [23.098386, 114.404704]
+          ]
+        },
+        day1: {
+          color: '#1b4d3e',
+          dashArray: null,
+          coords: [
+            [23.098386, 114.404704],
+            [23.090256, 114.394446],
+            [23.099962, 114.397561],
+            [23.091585, 114.409646],
+            [23.091911, 114.409544]
+          ]
+        },
+        day2City: {
+          color: '#2d6a4f',
+          dashArray: null,
+          coords: [
+            [23.098386, 114.404704],
+            [23.071057, 114.372382],
+            [23.096954, 114.386787],
+            [23.089059, 114.420847],
+            [23.104765, 114.414501]
+          ]
+        },
+        day2Spa: {
+          color: '#d49a45',
+          dashArray: '6, 6',
+          coords: [
+            [23.098386, 114.404704],
+            [23.202321, 114.370197],
+            [23.089608, 114.419182],
+            [23.089059, 114.420847],
+            [23.104765, 114.414501]
+          ]
+        }
+      };
+
+      var CHECKLIST = [
+        '回鄉證（核對有效期）及香港身份證',
+        '已預訂香港西九龍 ↔ 惠州北站高鐵票（認準「惠州北站」勿買錯！）',
+        '已預訂惠城區 2 晚連住酒店（康帝／萬麗／鉑爾曼）',
+        '微信／支付寶提前開通「滴滴出行」並綁定 AlipayHK / WeChat Pay HK',
+        '提前微信預約「惠州植物園」溫室／「東坡祠」免費入園二維碼',
+        '若選 Day 2 模式B（中海湯泉）：備泳衣、泳帽、防水袋及拖鞋',
+        '紅花湖踩單車與西湖散步：輕便波鞋、防風外套（早晚 10–14°C）',
+        '建議帶 20–24 吋輕便行李箱（並收藏「途簡單」小程序備用華貿存喼）'
+      ];
+
+      var DEFAULT_BUDGET = {
+        adults: 2,
+        kids: 2,
+        rooms: 2,
+        roomRate: 850,
+        day2Mode: 'city',
+        didiCars: '1',
+        luggage: 0
+      };
+
+      var memoryFallback = {};
+
+      function safeRead(key, defaultValue) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          if (raw === null) {
+            return defaultValue;
+          }
+          return JSON.parse(raw);
+        } catch (err) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key)
+            ? memoryFallback[key]
+            : defaultValue;
+        }
+      }
+
+      function safeWrite(key, value) {
+        memoryFallback[key] = value;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function buildAmapUri(place) {
+        return 'https://uri.amap.com/marker?position=' +
+          encodeURIComponent(place.lng + ',' + place.lat) +
+          '&name=' + encodeURIComponent(place.name) +
+          '&coordinate=gaode&callnative=1';
+      }
+
+      function createEl(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) {
+          el.className = className;
+        }
+        if (typeof text === 'string') {
+          el.textContent = text;
+        }
+        return el;
+      }
+
+      function attachSpotPhoto(parentEl, place, isPopup) {
+        if (!place || !place.photo) {
+          return;
+        }
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = place.name;
+        img.src = place.photo;
+        if (isPopup) {
+          img.style.width = '220px';
+          img.style.aspectRatio = '16 / 9';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '8px';
+          img.style.display = 'block';
+          img.style.marginBottom = '6px';
+        } else {
+          img.className = 'spot-photo';
+        }
+
+        var creditEl = null;
+        if (!isPopup && place.credit) {
+          creditEl = createEl('p', 'photo-credit');
+          creditEl.appendChild(document.createTextNode('相片：'));
+          var link = createEl('a', '', 'Wikimedia Commons');
+          link.href = place.credit;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          creditEl.appendChild(link);
+        }
+
+        img.addEventListener('error', function () {
+          if (img.parentNode) {
+            img.parentNode.removeChild(img);
+          }
+          if (creditEl && creditEl.parentNode) {
+            creditEl.parentNode.removeChild(creditEl);
+          }
+        });
+
+        parentEl.appendChild(img);
+        if (creditEl) {
+          parentEl.appendChild(creditEl);
+        }
+      }
+
+      /* Itinerary Tabs & Day 2 Mode Switch */
+      function initTabs() {
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        var dayPanels = document.querySelectorAll('.day-panel');
+
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-day');
+            tabBtns.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            dayPanels.forEach(function (p) {
+              p.classList.toggle('active', p.id === 'panel-' + target);
+            });
+          });
+        });
+
+        var modeBtns = document.querySelectorAll('.mode-btn');
+        var modePanels = document.querySelectorAll('.mode-panel');
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-mode');
+            modeBtns.forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            modePanels.forEach(function (p) {
+              p.classList.toggle('active', p.id === target);
+            });
+          });
+        });
+      }
+
+      /* Map & Place List */
+      var mapInstance = null;
+      var markerLayers = {};
+      var routeLayers = {};
+      var currentFilter = 'all';
+
+      function showOfflineMapNotice() {
+        var mapEl = document.getElementById('amap');
+        var badgeEl = document.getElementById('map-badge');
+        var offlineEl = document.getElementById('map-offline');
+        if (mapEl) {
+          mapEl.hidden = true;
+        }
+        if (badgeEl) {
+          badgeEl.hidden = true;
+        }
+        if (offlineEl) {
+          offlineEl.hidden = false;
+        }
+      }
+
+      function focusPlaceOnMap(placeId) {
+        var place = PLACES.find(function (p) { return p.id === placeId; });
+        if (!place) {
+          return;
+        }
+        if (currentFilter !== 'all' && currentFilter !== place.cat) {
+          setFilter('all');
+        }
+        var cards = document.querySelectorAll('.place-card');
+        cards.forEach(function (c) {
+          c.classList.toggle('selected', c.getAttribute('data-place-id') === placeId);
+        });
+
+        if (mapInstance && markerLayers[placeId]) {
+          var zoomLevel = place.id === 'sz-north' ? 11 : 14;
+          mapInstance.flyTo([place.lat, place.lng], zoomLevel, { duration: 0.7 });
+          markerLayers[placeId].openPopup();
+          document.getElementById('map-shell').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          var selectedCard = document.querySelector('.place-card[data-place-id="' + placeId + '"]');
+          if (selectedCard) {
+            selectedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      }
+
+      function renderPlaceList() {
+        var container = document.getElementById('places-list');
+        if (!container) {
+          return;
+        }
+        container.innerHTML = '';
+
+        PLACES.forEach(function (place, index) {
+          if (currentFilter !== 'all' && place.cat !== currentFilter) {
+            return;
+          }
+
+          var card = createEl('div', 'place-card');
+          card.setAttribute('data-place-id', place.id);
+
+          var info = createEl('div');
+          attachSpotPhoto(info, place, false);
+          var title = createEl('h4', 'place-title', (index + 1) + '. ' + place.name);
+          var badge = createEl('span', 'tag', place.catLabel);
+          var meta = createEl('p', 'place-meta', place.note);
+          meta.style.marginTop = '6px';
+
+          info.appendChild(title);
+          info.appendChild(badge);
+          info.appendChild(meta);
+
+          var actions = createEl('div', 'place-actions');
+          var locateBtn = createEl('button', 'btn btn-outline btn-sm', '📍 地圖定位');
+          locateBtn.type = 'button';
+          locateBtn.addEventListener('click', function () {
+            focusPlaceOnMap(place.id);
+          });
+
+          var navLink = createEl('a', 'btn btn-gold btn-sm', '🧭 高德導航');
+          navLink.href = buildAmapUri(place);
+          navLink.target = '_blank';
+          navLink.rel = 'noopener';
+
+          actions.appendChild(locateBtn);
+          actions.appendChild(navLink);
+
+          card.appendChild(info);
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      }
+
+      function setFilter(filter) {
+        currentFilter = filter;
+        var chips = document.querySelectorAll('#filter-chips .chip-btn');
+        chips.forEach(function (chip) {
+          chip.classList.toggle('active', chip.getAttribute('data-filter') === filter);
+        });
+
+        if (mapInstance) {
+          var visibleLatLngs = [];
+          PLACES.forEach(function (place) {
+            var marker = markerLayers[place.id];
+            if (!marker) {
+              return;
+            }
+            var show = filter === 'all' || place.cat === filter;
+            if (show) {
+              if (!mapInstance.hasLayer(marker)) {
+                marker.addTo(mapInstance);
+              }
+              if (place.id !== 'sz-north' || filter === 'hsr') {
+                visibleLatLngs.push([place.lat, place.lng]);
+              }
+            } else if (mapInstance.hasLayer(marker)) {
+              mapInstance.removeLayer(marker);
+            }
+          });
+          if (visibleLatLngs.length > 1) {
+            mapInstance.fitBounds(visibleLatLngs, { padding: [32, 32] });
+          } else if (visibleLatLngs.length === 1) {
+            mapInstance.setView(visibleLatLngs[0], 14);
+          }
+        }
+        renderPlaceList();
+      }
+
+      function initMap() {
+        var filterChips = document.querySelectorAll('#filter-chips .chip-btn');
+        filterChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            setFilter(chip.getAttribute('data-filter'));
+          });
+        });
+
+        renderPlaceList();
+
+        if (typeof window.L === 'undefined' || !navigator.onLine) {
+          showOfflineMapNotice();
+          return;
+        }
+
+        try {
+          mapInstance = window.L.map('amap', {
+            center: [23.105, 114.400],
+            zoom: 12
+          });
+
+          var tileLayer = window.L.tileLayer(
+            'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+            {
+              subdomains: ['1', '2', '3', '4'],
+              attribution: '© 高德地圖',
+              maxZoom: 18
+            }
+          );
+
+          var tileFailedCount = 0;
+          tileLayer.on('tileerror', function () {
+            tileFailedCount += 1;
+            if (tileFailedCount >= 4 && !navigator.onLine) {
+              showOfflineMapNotice();
+            }
+          });
+          tileLayer.addTo(mapInstance);
+
+          var catColors = {
+            hsr: '#a8323e',
+            hotel: '#7d5210',
+            city: '#1b4d3e',
+            nature: '#2d6a4f',
+            hotspring: '#d49a45'
+          };
+
+          PLACES.forEach(function (place) {
+            var color = place.isAnchor ? '#a8323e' : (catColors[place.cat] || '#1b4d3e');
+            var marker = window.L.circleMarker([place.lat, place.lng], {
+              radius: place.isAnchor ? 10 : 8,
+              color: '#ffffff',
+              weight: 2.5,
+              fillColor: color,
+              fillOpacity: 0.95
+            });
+
+            var popupEl = createEl('div');
+            attachSpotPhoto(popupEl, place, true);
+            var popupTitle = createEl('strong', '', place.name);
+            popupTitle.style.display = 'block';
+            popupTitle.style.marginBottom = '4px';
+            var popupNote = createEl('div', '', place.note);
+            popupNote.style.fontSize = '0.88rem';
+            popupNote.style.marginBottom = '8px';
+            var popupLink = createEl('a', '', '🧭 在高德地圖開啟導航');
+            popupLink.href = buildAmapUri(place);
+            popupLink.target = '_blank';
+            popupLink.rel = 'noopener';
+            popupLink.style.fontWeight = '700';
+
+            popupEl.appendChild(popupTitle);
+            popupEl.appendChild(popupNote);
+            popupEl.appendChild(popupLink);
+
+            marker.bindPopup(popupEl);
+            marker.addTo(mapInstance);
+            markerLayers[place.id] = marker;
+          });
+
+          Object.keys(ROUTES).forEach(function (routeKey) {
+            var cfg = ROUTES[routeKey];
+            routeLayers[routeKey] = window.L.polyline(cfg.coords, {
+              color: cfg.color,
+              weight: 4,
+              opacity: 0.85,
+              dashArray: cfg.dashArray
+            });
+          });
+
+          var routeBtns = document.querySelectorAll('#route-chips .route-btn');
+          routeBtns.forEach(function (btn) {
+            var key = btn.getAttribute('data-route');
+            if (btn.classList.contains('active') && routeLayers[key]) {
+              routeLayers[key].addTo(mapInstance);
+            }
+            btn.addEventListener('click', function () {
+              var isActive = btn.classList.toggle('active');
+              if (!routeLayers[key]) {
+                return;
+              }
+              if (isActive) {
+                routeLayers[key].addTo(mapInstance);
+              } else if (mapInstance.hasLayer(routeLayers[key])) {
+                mapInstance.removeLayer(routeLayers[key]);
+              }
+            });
+          });
+
+          window.addEventListener('offline', showOfflineMapNotice);
+        } catch (err) {
+          showOfflineMapNotice();
+        }
+      }
+
+      /* Budget Calculator */
+      function initBudget() {
+        var adultsEl = document.getElementById('budget-adults');
+        var kidsEl = document.getElementById('budget-kids');
+        var roomsEl = document.getElementById('budget-rooms');
+        var rateEl = document.getElementById('budget-room-rate');
+        var modeEl = document.getElementById('budget-day2-mode');
+        var didiEl = document.getElementById('budget-didi-cars');
+        var luggageEl = document.getElementById('budget-luggage');
+        var resetBtn = document.getElementById('reset-budget-btn');
+        var statusEl = document.getElementById('budget-save-status');
+        var totalRmbEl = document.getElementById('budget-total-rmb');
+        var totalHkdEl = document.getElementById('budget-total-hkd');
+        var perPersonEl = document.getElementById('budget-per-person');
+        var breakdownEl = document.getElementById('budget-breakdown');
+
+        if (!adultsEl || !kidsEl || !roomsEl || !rateEl || !modeEl || !didiEl || !luggageEl || !breakdownEl) {
+          return;
+        }
+
+        function clamp(val, min, max, fallback) {
+          var n = parseInt(val, 10);
+          if (isNaN(n)) {
+            return fallback;
+          }
+          return Math.max(min, Math.min(max, n));
+        }
+
+        function formatNum(n) {
+          return Math.round(n).toLocaleString('en-US');
+        }
+
+        function applyState(state) {
+          adultsEl.value = state.adults;
+          kidsEl.value = state.kids;
+          roomsEl.value = state.rooms;
+          rateEl.value = String(state.roomRate);
+          modeEl.value = state.day2Mode;
+          didiEl.value = state.didiCars;
+          luggageEl.value = state.luggage;
+        }
+
+        function readCurrentState() {
+          return {
+            adults: clamp(adultsEl.value, 1, 8, DEFAULT_BUDGET.adults),
+            kids: clamp(kidsEl.value, 0, 6, DEFAULT_BUDGET.kids),
+            rooms: clamp(roomsEl.value, 1, 4, DEFAULT_BUDGET.rooms),
+            roomRate: clamp(rateEl.value, 400, 3000, DEFAULT_BUDGET.roomRate),
+            day2Mode: modeEl.value === 'spa' ? 'spa' : 'city',
+            didiCars: (didiEl.value === '2' || didiEl.value === '2all') ? didiEl.value : '1',
+            luggage: clamp(luggageEl.value, 0, 10, DEFAULT_BUDGET.luggage)
+          };
+        }
+
+        function renderBudget(persist) {
+          var s = readCurrentState();
+          applyState(s);
+
+          var hsrRmb = s.adults * 220 + s.kids * 110;
+          var hotelRmb = s.rooms * 2 * s.roomRate;
+          var didiRmb = s.didiCars === '2all' ? 468 : (s.didiCars === '2' ? 324 : 234);
+          var luggageRmb = s.luggage * 10;
+          var foodRmb = Math.round(s.adults * 420 + s.kids * 252);
+          var activityRmb = s.day2Mode === 'spa'
+            ? (s.adults * 168 + s.kids * 98)
+            : ((s.adults + s.kids) * 40);
+
+          var totalRmb = hsrRmb + hotelRmb + didiRmb + luggageRmb + foodRmb + activityRmb;
+          var totalHkd = totalRmb * 1.08;
+          var totalPax = Math.max(1, s.adults + s.kids);
+          var perPersonHkd = totalHkd / totalPax;
+
+          totalRmbEl.textContent = '¥' + formatNum(totalRmb);
+          totalHkdEl.textContent = 'HK$' + formatNum(totalHkd);
+          perPersonEl.textContent = 'HK$' + formatNum(perPersonHkd);
+
+          var rows = [
+            {
+              label: '🚄 高鐵來回（西九龍 ↔ 惠州北站｜' + s.adults + ' 成人 + ' + s.kids + ' 小童）',
+              value: '¥' + formatNum(hsrRmb)
+            },
+            {
+              label: '🏨 市區酒店 2 晚連住（' + s.rooms + ' 間 × 2 晚 × ¥' + formatNum(s.roomRate) + '）',
+              value: '¥' + formatNum(hotelRmb)
+            },
+            {
+              label: '🚕 全程滴滴打車（高鐵站接駁＋市區短途）',
+              value: '¥' + formatNum(didiRmb)
+            },
+            {
+              label: '🧳 途簡單華貿寄存喼（' + s.luggage + ' 件 × ¥10）',
+              value: '¥' + formatNum(luggageRmb)
+            },
+            {
+              label: '🍲 3 日餐飲（客家正餐、聖誕大餐、小食及咖啡）',
+              value: '¥' + formatNum(foodRmb)
+            },
+            {
+              label: s.day2Mode === 'spa'
+                ? '♨️ Day 2 中海湯泉溫泉門票（成人 ¥168／小童 ¥98）'
+                : '🚲 Day 2 紅花湖單車租車及小額雜費',
+              value: '¥' + formatNum(activityRmb)
+            }
+          ];
+
+          breakdownEl.innerHTML = '';
+          rows.forEach(function (item) {
+            var row = createEl('div', 'budget-breakdown-row');
+            row.appendChild(createEl('span', '', item.label));
+            var valEl = createEl('strong', '', item.value);
+            valEl.style.color = 'var(--jade-dark)';
+            valEl.style.whiteSpace = 'nowrap';
+            row.appendChild(valEl);
+            breakdownEl.appendChild(row);
+          });
+
+          if (persist) {
+            var ok = safeWrite(STORAGE_KEYS.budget, s);
+            if (statusEl) {
+              statusEl.textContent = ok
+                ? '設定已自動儲存於本機瀏覽器'
+                : '瀏覽器限制本機儲存，關閉分頁前請勿重整';
+            }
+          }
+        }
+
+        var saved = safeRead(STORAGE_KEYS.budget, DEFAULT_BUDGET);
+        applyState({
+          adults: clamp(saved.adults, 1, 8, DEFAULT_BUDGET.adults),
+          kids: clamp(saved.kids, 0, 6, DEFAULT_BUDGET.kids),
+          rooms: clamp(saved.rooms, 1, 4, DEFAULT_BUDGET.rooms),
+          roomRate: clamp(saved.roomRate, 400, 3000, DEFAULT_BUDGET.roomRate),
+          day2Mode: saved.day2Mode === 'spa' ? 'spa' : 'city',
+          didiCars: (saved.didiCars === '2' || saved.didiCars === '2all') ? saved.didiCars : '1',
+          luggage: clamp(saved.luggage, 0, 10, DEFAULT_BUDGET.luggage)
+        });
+        renderBudget(false);
+
+        [adultsEl, kidsEl, roomsEl, rateEl, modeEl, didiEl, luggageEl].forEach(function (el) {
+          el.addEventListener('change', function () { renderBudget(true); });
+          el.addEventListener('input', function () { renderBudget(true); });
+        });
+
+        var stepperBtns = document.querySelectorAll('.stepper-btn');
+        stepperBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = btn.getAttribute('data-step');
+            var delta = parseInt(btn.getAttribute('data-delta'), 10);
+            var targetInput = document.getElementById(targetId);
+            if (!targetInput) {
+              return;
+            }
+            var min = parseInt(targetInput.min, 10);
+            var max = parseInt(targetInput.max, 10);
+            var curr = parseInt(targetInput.value, 10);
+            if (isNaN(curr)) {
+              curr = min;
+            }
+            targetInput.value = Math.max(min, Math.min(max, curr + delta));
+            renderBudget(true);
+          });
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            applyState(DEFAULT_BUDGET);
+            renderBudget(true);
+          });
+        }
+      }
+
+      /* Checklist */
+      function initChecklist() {
+        var listEl = document.getElementById('checklist-items');
+        var countEl = document.getElementById('checklist-count');
+        var barEl = document.getElementById('checklist-progress');
+        var resetBtn = document.getElementById('reset-checklist-btn');
+        if (!listEl) {
+          return;
+        }
+
+        var state = safeRead(STORAGE_KEYS.checklist, []);
+        if (!Array.isArray(state) || state.length !== CHECKLIST.length) {
+          state = CHECKLIST.map(function () { return false; });
+        }
+
+        function updateSummary() {
+          var done = state.filter(Boolean).length;
+          var total = CHECKLIST.length;
+          if (countEl) {
+            countEl.textContent = '已完成 ' + done + '/' + total;
+          }
+          if (barEl) {
+            barEl.style.width = Math.round((done / total) * 100) + '%';
+          }
+        }
+
+        function renderItems() {
+          listEl.innerHTML = '';
+          CHECKLIST.forEach(function (labelText, idx) {
+            var row = createEl('label', 'checklist-item' + (state[idx] ? ' checked' : ''));
+            var checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = Boolean(state[idx]);
+            checkbox.addEventListener('change', function () {
+              state[idx] = checkbox.checked;
+              row.classList.toggle('checked', checkbox.checked);
+              safeWrite(STORAGE_KEYS.checklist, state);
+              updateSummary();
+            });
+
+            var textSpan = createEl('span', '', labelText);
+            row.appendChild(checkbox);
+            row.appendChild(textSpan);
+            listEl.appendChild(row);
+          });
+          updateSummary();
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            state = CHECKLIST.map(function () { return false; });
+            safeWrite(STORAGE_KEYS.checklist, state);
+            renderItems();
+          });
+        }
+
+        renderItems();
+      }
+
+      /* Family Notes */
+      function initNotes() {
+        var hsrInput = document.getElementById('note-hsr');
+        var hotelInput = document.getElementById('note-hotel');
+        var freeInput = document.getElementById('note-free');
+        var statusEl = document.getElementById('notes-save-status');
+        if (!hsrInput || !hotelInput || !freeInput) {
+          return;
+        }
+
+        var saved = safeRead(STORAGE_KEYS.notes, {
+          hsr: '12月24日 10:00 西九龍直達惠州北站（或經深圳北站內換乘）；12月26日 18:30 惠州北站返港',
+          hotel: '惠州康帝國際酒店（2晚連住・可於前台免費存喼）',
+          free: ''
+        });
+
+        hsrInput.value = saved.hsr || '';
+        hotelInput.value = saved.hotel || '';
+        freeInput.value = saved.free || '';
+
+        function persistNotes() {
+          var ok = safeWrite(STORAGE_KEYS.notes, {
+            hsr: hsrInput.value,
+            hotel: hotelInput.value,
+            free: freeInput.value
+          });
+          if (statusEl) {
+            statusEl.textContent = ok
+              ? '已自動儲存於本機瀏覽器'
+              : '瀏覽器限制本機儲存，關閉分頁前請勿重整';
+          }
+        }
+
+        [hsrInput, hotelInput, freeInput].forEach(function (el) {
+          el.addEventListener('input', persistNotes);
+        });
+      }
+
+      /* Weather (Open-Meteo for Huizhou Central City) */
+      function describeWmo(code) {
+        if (code === 0) { return { icon: '☀️', text: '晴' }; }
+        if (code >= 1 && code <= 3) { return { icon: '⛅', text: '多雲' }; }
+        if (code === 45 || code === 48) { return { icon: '🌫️', text: '霧' }; }
+        if (code >= 51 && code <= 67) { return { icon: '🌦️', text: '雨' }; }
+        if (code >= 71 && code <= 77) { return { icon: '❄️', text: '雪' }; }
+        if (code >= 80 && code <= 82) { return { icon: '🌧️', text: '陣雨' }; }
+        if (code >= 95) { return { icon: '⛈️', text: '雷雨' }; }
+        return { icon: '🌤️', text: '多雲間晴' };
+      }
+
+      function renderWeatherUnavailable(container) {
+        container.innerHTML = '';
+        container.appendChild(
+          createEl('p', 'place-meta', '預報約於出發前 16 日（12月8日起）開放，屆時打開此頁會自動更新')
+        );
+      }
+
+      function renderWeatherForecast(container, payload, isCached) {
+        if (!payload || !payload.city || !Array.isArray(payload.city.time) || payload.city.time.length === 0) {
+          renderWeatherUnavailable(container);
+          return;
+        }
+        container.innerHTML = '';
+
+        var dayLabels = {
+          '2026-12-24': '12/24 平安夜',
+          '2026-12-25': '12/25 聖誕節',
+          '2026-12-26': '12/26 回程日'
+        };
+
+        var grid = createEl('div', 'weather-grid');
+        var city = payload.city;
+
+        city.time.forEach(function (dateStr, idx) {
+          var wmo = describeWmo(city.weather_code[idx]);
+          var card = createEl('div', 'weather-card');
+
+          var head = createEl('div', 'weather-day-head');
+          head.appendChild(createEl('span', '', dayLabels[dateStr] || dateStr));
+          head.appendChild(createEl('span', 'weather-icon', wmo.icon));
+
+          var tMax = Math.round(city.temperature_2m_max[idx]);
+          var tMin = Math.round(city.temperature_2m_min[idx]);
+          var temp = createEl('div', 'weather-temp', tMin + '°C – ' + tMax + '°C');
+          var cond = createEl('p', 'weather-meta', '天氣：' + wmo.text);
+          var rain = createEl('p', 'weather-meta', '降雨機率：' + city.precipitation_probability_max[idx] + '%');
+          var wind = createEl('p', 'weather-meta', '最大風速：' + Math.round(city.wind_speed_10m_max[idx]) + ' km/h');
+
+          card.appendChild(head);
+          card.appendChild(temp);
+          card.appendChild(cond);
+          card.appendChild(rain);
+          card.appendChild(wind);
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+
+        var stampText = (isCached ? '快取於 ' : '更新於 ') + (payload.updatedAt || '--:--') + '（Open-Meteo · 惠城區西湖）';
+        container.appendChild(createEl('p', 'footnote', stampText));
+      }
+
+      async function fetchWithTimeout(url, timeoutMs) {
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+        try {
+          var res = await fetch(url, controller ? { signal: controller.signal } : {});
+          if (!res.ok) {
+            return null;
+          }
+          return await res.json();
+        } catch (err) {
+          return null;
+        } finally {
+          if (timer) {
+            clearTimeout(timer);
+          }
+        }
+      }
+
+      async function initWeather() {
+        var container = document.getElementById('weather-live');
+        if (!container) {
+          return;
+        }
+        var cached = safeRead(STORAGE_KEYS.weather, null);
+
+        if (!navigator.onLine) {
+          if (cached) {
+            renderWeatherForecast(container, cached, true);
+          } else {
+            renderWeatherUnavailable(container);
+          }
+          return;
+        }
+
+        var cityUrl = 'https://api.open-meteo.com/v1/forecast?latitude=23.098386&longitude=114.404704&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FShanghai&start_date=2026-12-24&end_date=2026-12-26';
+
+        var cityData = await fetchWithTimeout(cityUrl, 8000);
+        if (cityData && cityData.daily && Array.isArray(cityData.daily.time) && cityData.daily.time.length > 0) {
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, '0');
+          var mm = String(now.getMinutes()).padStart(2, '0');
+          var payload = {
+            city: cityData.daily,
+            updatedAt: hh + ':' + mm
+          };
+          safeWrite(STORAGE_KEYS.weather, payload);
+          renderWeatherForecast(container, payload, false);
+        } else if (cached) {
+          renderWeatherForecast(container, cached, true);
+        } else {
+          renderWeatherUnavailable(container);
+        }
+      }
+
+      /* Hotel locate buttons & Back to top */
+      function initMisc() {
+        var hotelLocateBtns = document.querySelectorAll('.hotel-locate-btn');
+        hotelLocateBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var placeId = btn.getAttribute('data-place');
+            if (placeId) {
+              document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' });
+              focusPlaceOnMap(placeId);
+            }
+          });
+        });
+
+        var backTop = document.getElementById('back-top-btn');
+        if (backTop) {
+          backTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        initTabs();
+        initWeather();
+        initMap();
+        initBudget();
+        initChecklist();
+        initNotes();
+        initMisc();
+      });
+    })();
+  </script>
+</body>
+</html>
